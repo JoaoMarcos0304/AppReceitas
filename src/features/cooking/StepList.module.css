@@ -1,0 +1,117 @@
+.lista {
+  display: flex;
+  flex-direction: column;
+}
+
+.linha {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: var(--space-3);
+  min-height: var(--touch-row);
+  padding: var(--space-3) var(--space-2);
+  margin-inline: calc(-1 * var(--space-2));
+  border-radius: var(--radius-input);
+  cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
+  transition: background-color var(--dur-fast) var(--ease);
+}
+
+.lista > li {
+  border-bottom: 1px solid var(--line);
+}
+
+.lista > li:last-child {
+  border-bottom-color: transparent;
+}
+
+@media (hover: hover) {
+  .linha:hover {
+    background: var(--surface);
+  }
+}
+
+/* O input nativo continua no lugar (acessível), só invisível. */
+.lista[data-texto-longo] .linha {
+  align-items: flex-start;
+}
+
+.lista[data-texto-longo] .caixa {
+  margin-top: 2px;
+}
+
+.input {
+  position: absolute;
+  opacity: 0;
+  width: 1px;
+  height: 1px;
+  margin: 0;
+}
+
+.caixa {
+  flex-shrink: 0;
+  display: grid;
+  place-items: center;
+  width: 26px;
+  height: 26px;
+  border: 2px solid var(--ink-soft);
+  border-radius: 8px;
+  transition:
+    background-color var(--dur-fast) var(--ease),
+    border-color var(--dur-fast) var(--ease);
+}
+
+.input:focus-visible + .caixa {
+  outline: var(--focus-width) solid var(--accent);
+  outline-offset: var(--focus-offset);
+}
+
+.check {
+  width: 18px;
+  height: 18px;
+  fill: none;
+  stroke: var(--on-accent);
+  stroke-width: 2.5;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  stroke-dasharray: 1;
+  stroke-dashoffset: 1;
+  transition: stroke-dashoffset var(--dur-base) var(--ease);
+}
+
+.input:checked + .caixa {
+  background: var(--accent-strong);
+  border-color: var(--accent-strong);
+}
+
+.input:checked + .caixa .check {
+  stroke-dashoffset: 0;
+}
+
+.inicio {
+  flex-shrink: 0;
+  display: inline-flex;
+  align-self: flex-start;
+}
+
+.principal {
+  flex: 1;
+  min-width: 0;
+  transition: color var(--dur-base) var(--ease);
+}
+
+.secundario {
+  flex-shrink: 0;
+  max-width: 40%;
+  text-align: right;
+  font-size: 0.9em;
+  color: var(--ink-soft);
+}
+
+/* Marcado: riscado e esmaecido (ink-soft mantém o contraste de 4.5:1). */
+.linha:has(.input:checked) .principal,
+.linha:has(.input:checked) .secundario {
+  color: var(--ink-soft);
+  text-decoration: line-through;
+  text-decoration-thickness: 1px;
+}

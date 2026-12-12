@@ -1,0 +1,18 @@
+.secao {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-4);
+}
+
+.moldura {
+  aspect-ratio: 16 / 9;
+  overflow: hidden;
+  border-radius: var(--radius-card);
+  background: var(--surface-2);
+}
+
+.moldura iframe {
+  width: 100%;
+  height: 100%;
+  border: 0;
+}

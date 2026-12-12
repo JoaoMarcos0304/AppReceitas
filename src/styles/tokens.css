@@ -1,0 +1,126 @@
+/*
+ * Tokens do mesa. — única fonte de cores, fontes, raios, espaços e durações.
+ * O ambiente é o atributo data-ambiente no <html>: "cozinha" (dia) ou "bar" (noite).
+ */
+
+:root {
+  /* Tipografia */
+  --font-display: 'Fraunces', Georgia, serif;
+  --font-ui: 'Inter', system-ui, sans-serif;
+
+  --weight-regular: 400;
+  --weight-medium: 500;
+
+  --text-display: clamp(2rem, 1.6rem + 2vw, 2.75rem); /* 32–44 px */
+  --leading-display: 1.05;
+  --text-section: clamp(1.375rem, 1.25rem + 0.6vw, 1.625rem); /* 22–26 px */
+  --leading-section: 1.15;
+  --text-logo: clamp(1.25rem, 1.2rem + 0.25vw, 1.375rem); /* 20–22 px */
+  --tracking-logo: -0.02em;
+  --text-logo-grande: clamp(2.5rem, 2rem + 2.5vw, 3.5rem); /* 40–56 px, login */
+  --text-body: 1rem; /* 16 px */
+  --leading-body: 1.6;
+  --text-ui: 0.875rem; /* 14 px */
+  --text-ui-sm: 0.8125rem; /* 13 px */
+  --text-meta: 0.75rem; /* 12 px */
+
+  /* Espaçamento (escala de 4 px) */
+  --space-1: 4px;
+  --space-2: 8px;
+  --space-3: 12px;
+  --space-4: 16px;
+  --space-5: 24px;
+  --space-6: 32px;
+  --space-7: 48px;
+  --space-8: 64px;
+
+  /* Layout */
+  --gutter: 20px;
+  --container: 1200px;
+  --header-height: 64px;
+  --cta-altura: 77px; /* botão lg (52) + respiro do rodapé fixo */
+  --touch-target: 44px;
+  --touch-row: 48px;
+  --icon-sm: 20px;
+  --icon-md: 24px;
+  --avatar-sm: 40px;
+  --avatar-lg: 96px;
+  --sheet-width: 420px;
+  --modal-width: 480px;
+  --z-header: 10;
+  --z-toast: 50;
+
+  /* Raios */
+  --radius-input: 12px;
+  --radius-image: 14px;
+  --radius-card: 16px;
+  --radius-sheet: 24px;
+  --radius-pill: 999px;
+
+  /* Movimento */
+  --ease: cubic-bezier(0.2, 0.8, 0.2, 1);
+  --dur-fast: 150ms;
+  --dur-base: 250ms;
+  --dur-ambient: 400ms;
+  --stagger: 30ms;
+  --rise: 8px;
+
+  /* Foco */
+  --focus-width: 2px;
+  --focus-offset: 2px;
+}
+
+@media (min-width: 768px) {
+  :root {
+    --gutter: 32px;
+  }
+}
+
+/* Cozinha — dia: creme, tomate */
+[data-ambiente='cozinha'] {
+  color-scheme: light;
+  --bg: #f3ece0;
+  --surface: #fbf7f0;
+  --surface-2: #e6dccb;
+  --ink: #1e1b16;
+  --ink-soft: #6b6152;
+  --ink-faint: #8a7f6e;
+  --line: #cdbfa8;
+  --accent: #d2452a;
+  --accent-strong: #b5371e;
+  --on-accent: #fff8ee;
+  --tone-1: #c9773b;
+  --tone-2: #7d8a4e;
+  --shadow-sheet: 0 -12px 40px rgb(30 27 22 / 0.12);
+  --scrim: rgb(30 27 22 / 0.4);
+}
+
+/* Bar — noite: tinta, limão */
+[data-ambiente='bar'] {
+  color-scheme: dark;
+  --bg: #15161b;
+  --surface: #1f2027;
+  --surface-2: #24252c;
+  --ink: #ede6d8;
+  --ink-soft: #8e8a80;
+  --ink-faint: #7d796f;
+  --line: #3a3b44;
+  --accent: #d9f15b;
+  --accent-strong: #c8e043;
+  --on-accent: #15161b;
+  --tone-1: #b5462f;
+  --tone-2: #3e6b5c;
+  --shadow-sheet: 0 -12px 40px rgb(0 0 0 / 0.4);
+  --scrim: rgb(0 0 0 / 0.6);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  :root {
+    --dur-fast: 0ms;
+    --dur-base: 0ms;
+    --stagger: 0ms;
+    --rise: 0px;
+    /* A troca de cor do ambiente continua, só que mais curta. */
+    --dur-ambient: 150ms;
+  }
+}

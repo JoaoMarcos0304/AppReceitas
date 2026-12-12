@@ -1,0 +1,53 @@
+.toggle {
+  position: relative;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  padding: var(--space-1);
+  background: var(--surface-2);
+  border-radius: var(--radius-pill);
+  isolation: isolate;
+  transition: background-color var(--dur-ambient) var(--ease);
+}
+
+/* A pílula que desliza entre os dois lados. */
+.pilula {
+  position: absolute;
+  top: var(--space-1);
+  bottom: var(--space-1);
+  left: var(--space-1);
+  width: calc(50% - var(--space-1));
+  z-index: -1;
+  border-radius: var(--radius-pill);
+  background: var(--ink);
+  transition:
+    transform var(--dur-ambient) var(--ease),
+    background-color var(--dur-ambient) var(--ease);
+}
+
+.pilula[data-lado='drinks'] {
+  transform: translateX(100%);
+}
+
+.opcao {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: var(--touch-target);
+  min-width: 84px;
+  padding-inline: var(--space-4);
+  border-radius: var(--radius-pill);
+  font-size: var(--text-ui);
+  font-weight: var(--weight-medium);
+  color: var(--ink-soft);
+  text-decoration: none;
+  -webkit-tap-highlight-color: transparent;
+  transition: color var(--dur-ambient) var(--ease);
+}
+
+.opcao:hover {
+  color: var(--ink);
+}
+
+.opcao[aria-current='true'] {
+  color: var(--bg);
+}

@@ -1,0 +1,27 @@
+.vazio {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: var(--space-3);
+  max-width: 36rem;
+  padding-block: var(--space-7);
+}
+
+.icone {
+  display: inline-flex;
+  font-size: 32px;
+  color: var(--accent);
+}
+
+.titulo {
+  max-width: 24ch;
+}
+
+.texto {
+  color: var(--ink-soft);
+  max-width: 44ch;
+}
+
+.acao {
+  margin-top: var(--space-2);
+}

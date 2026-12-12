@@ -1,0 +1,46 @@
+.avatar {
+  position: relative;
+  display: inline-grid;
+  place-items: center;
+  flex-shrink: 0;
+  overflow: hidden;
+  border-radius: var(--radius-pill);
+  background: var(--accent);
+  color: var(--on-accent);
+  transition:
+    background-color var(--dur-ambient) var(--ease),
+    color var(--dur-ambient) var(--ease);
+}
+
+.sm {
+  width: var(--avatar-sm);
+  height: var(--avatar-sm);
+  font-size: 18px;
+}
+
+.lg {
+  width: var(--avatar-lg);
+  height: var(--avatar-lg);
+  font-size: 44px;
+}
+
+.inicial {
+  font-family: var(--font-display);
+  font-weight: var(--weight-medium);
+  line-height: 1;
+  user-select: none;
+}
+
+.foto {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  opacity: 0;
+  transition: opacity var(--dur-base) var(--ease);
+}
+
+.foto[data-visivel] {
+  opacity: 1;
+}

@@ -1,0 +1,157 @@
+.perfil {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-5);
+}
+
+.topo {
+  display: flex;
+  align-items: center;
+  gap: var(--space-4);
+  padding-top: var(--space-2);
+}
+
+.identidade {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-1);
+  min-width: 0;
+}
+
+.nome {
+  font-family: var(--font-display);
+  font-size: var(--text-display);
+  font-weight: var(--weight-medium);
+  line-height: var(--leading-display);
+  overflow-wrap: anywhere;
+}
+
+.desde {
+  font-size: var(--text-ui);
+  color: var(--ink-soft);
+}
+
+.numeros {
+  display: flex;
+  gap: var(--space-6);
+  margin: 0;
+}
+
+.numeros div {
+  display: flex;
+  flex-direction: column-reverse;
+}
+
+.numeros dt {
+  font-size: var(--text-meta);
+  color: var(--ink-soft);
+}
+
+.numeros dd {
+  margin: 0;
+  font-family: var(--font-display);
+  font-size: 1.75rem;
+  font-weight: var(--weight-medium);
+  line-height: 1.1;
+}
+
+.acoes {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-2);
+}
+
+.estante {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-4);
+  padding-top: var(--space-3);
+}
+
+.abas {
+  display: flex;
+  gap: var(--space-5);
+  border-bottom: 1px solid var(--line);
+  overflow-x: auto;
+  scrollbar-width: none;
+}
+
+.aba {
+  position: relative;
+  flex-shrink: 0;
+  min-height: var(--touch-target);
+  min-width: var(--touch-target);
+  padding-inline: 0;
+  font-size: var(--text-ui);
+  font-weight: var(--weight-medium);
+  color: var(--ink-soft);
+  transition: color var(--dur-fast) var(--ease);
+}
+
+.aba:hover {
+  color: var(--ink);
+}
+
+.aba[aria-selected='true'] {
+  color: var(--ink);
+}
+
+.aba[aria-selected='true']::after {
+  content: '';
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: -1px;
+  height: 2px;
+  border-radius: var(--radius-pill);
+  background: var(--accent);
+}
+
+.painel {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-4);
+}
+
+.filtros {
+  display: flex;
+  gap: var(--space-2);
+}
+
+.sobre {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  min-height: 56px;
+  margin-top: var(--space-6);
+  padding-inline: var(--space-1);
+  border-top: 1px solid var(--line);
+  border-bottom: 1px solid var(--line);
+  font-size: var(--text-body);
+  font-weight: var(--weight-medium);
+  text-align: left;
+}
+
+.sobre svg {
+  font-size: var(--icon-sm);
+  color: var(--ink-soft);
+  transition: transform var(--dur-fast) var(--ease);
+}
+
+.sobre:hover svg {
+  transform: translateX(3px);
+}
+
+.textoSair {
+  color: var(--ink-soft);
+}
+
+@media (min-width: 768px) {
+  .perfil {
+    gap: var(--space-6);
+  }
+
+  .topo {
+    gap: var(--space-5);
+  }
+}

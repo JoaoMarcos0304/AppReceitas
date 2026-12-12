@@ -1,0 +1,75 @@
+.campo {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+}
+
+.rotulo {
+  font-size: var(--text-ui);
+  font-weight: var(--weight-medium);
+}
+
+.caixa {
+  display: flex;
+  align-items: center;
+  min-height: 52px;
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: var(--radius-input);
+  transition:
+    border-color var(--dur-fast) var(--ease),
+    background-color var(--dur-ambient) var(--ease);
+}
+
+.caixa:hover {
+  border-color: var(--ink-soft);
+}
+
+.caixa:focus-within {
+  border-color: var(--ink);
+  outline: var(--focus-width) solid var(--accent);
+  outline-offset: var(--focus-offset);
+}
+
+.caixa[data-erro] {
+  border-color: var(--accent-strong);
+}
+
+.input {
+  flex: 1;
+  min-width: 0;
+  height: 100%;
+  min-height: 50px;
+  padding-inline: var(--space-4);
+  background: transparent;
+  border: 0;
+  font-size: var(--text-body); /* 16 px evita o zoom do iOS */
+}
+
+.input:focus {
+  outline: none;
+}
+
+.input::placeholder {
+  color: var(--ink-faint);
+}
+
+.acao {
+  display: inline-flex;
+  padding-right: var(--space-1);
+}
+
+.erro,
+.dica {
+  font-size: var(--text-ui-sm);
+  line-height: 1.4;
+}
+
+.erro {
+  color: var(--accent-strong);
+  font-weight: var(--weight-medium);
+}
+
+.dica {
+  color: var(--ink-soft);
+}

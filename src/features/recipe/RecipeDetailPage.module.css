@@ -1,0 +1,270 @@
+/* ---------- Mobile: uma coluna, foto no topo e o título "subindo" sobre ela ---------- */
+
+.pagina {
+  position: relative;
+  padding-bottom: calc(var(--cta-altura) + var(--space-6) + env(safe-area-inset-bottom));
+}
+
+.barra {
+  position: absolute;
+  top: calc(var(--space-3) + env(safe-area-inset-top));
+  left: var(--gutter);
+  right: var(--gutter);
+  z-index: 3;
+  display: flex;
+  justify-content: space-between;
+  gap: var(--space-2);
+  pointer-events: none;
+}
+
+.barra > *,
+.acoes > * {
+  pointer-events: auto;
+}
+
+.acoes {
+  display: flex;
+  gap: var(--space-2);
+}
+
+.grade {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  grid-template-areas:
+    'foto'
+    'titulo'
+    'ingredientes'
+    'preparo'
+    'video';
+}
+
+/* No mobile as colunas "somem" e os filhos viram itens da grade. */
+.colunaA,
+.colunaB {
+  display: contents;
+}
+
+.hero {
+  grid-area: foto;
+  height: 45svh;
+  min-height: 280px;
+  max-height: 520px;
+  background: var(--tone-1);
+  overflow: hidden;
+}
+
+.hero {
+  position: relative;
+}
+
+.hero img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.previa {
+  z-index: 0;
+}
+
+.heroEsqueleto {
+  width: 100%;
+  height: 100%;
+  border-radius: 0;
+}
+
+.titulo {
+  grid-area: titulo;
+  position: relative;
+  z-index: 1;
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-4);
+  margin-top: calc(-1 * var(--radius-sheet));
+  padding: var(--space-5) var(--gutter) var(--space-2);
+  background: var(--bg);
+  border-radius: var(--radius-sheet) var(--radius-sheet) 0 0;
+  transition: background-color var(--dur-ambient) var(--ease);
+}
+
+.nome {
+  font-family: var(--font-display);
+  font-size: clamp(2rem, 1.7rem + 1.4vw, 2.5rem); /* 32–40 px */
+  font-weight: var(--weight-medium);
+  line-height: var(--leading-display);
+  letter-spacing: -0.01em;
+}
+
+.chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-2);
+}
+
+.ingredientes,
+.preparo,
+.video {
+  padding: var(--space-6) var(--gutter) 0;
+}
+
+.ingredientes {
+  grid-area: ingredientes;
+}
+
+.preparo {
+  grid-area: preparo;
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-3);
+}
+
+.video {
+  grid-area: video;
+}
+
+.sugestoes {
+  padding: var(--space-7) var(--gutter) 0;
+}
+
+/* ---------- CTA fixo no rodapé ---------- */
+
+.cta {
+  position: fixed;
+  inset-inline: 0;
+  bottom: 0;
+  z-index: 5;
+  background: var(--bg);
+  border-top: 1px solid var(--line);
+  padding: var(--space-3) var(--gutter) calc(var(--space-3) + env(safe-area-inset-bottom));
+  transition: background-color var(--dur-ambient) var(--ease);
+}
+
+.ctaInterno {
+  display: flex;
+  align-items: center;
+  gap: var(--space-4);
+  max-width: var(--container);
+  margin-inline: auto;
+}
+
+.ctaBotao {
+  flex: 1;
+}
+
+.ctaMeta {
+  font-size: var(--text-meta);
+  color: var(--ink-soft);
+  max-width: 9rem;
+}
+
+.selo {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-1);
+  font-size: var(--text-ui);
+  font-weight: var(--weight-medium);
+  white-space: nowrap;
+}
+
+.selo svg {
+  color: var(--accent);
+  font-size: var(--icon-sm);
+}
+
+/* ---------- Estados simples (erro, não encontrada) ---------- */
+
+.simples {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: var(--space-4);
+  padding-top: var(--space-4);
+}
+
+/* ---------- Tablet ---------- */
+
+@media (min-width: 768px) {
+  .hero {
+    height: 50svh;
+  }
+}
+
+/* ---------- Desktop: duas colunas ---------- */
+
+@media (min-width: 1024px) {
+  .pagina {
+    max-width: calc(var(--container) + 2 * var(--gutter));
+    margin-inline: auto;
+    padding-inline: var(--gutter);
+    padding-top: var(--space-4);
+  }
+
+  .barra {
+    position: static;
+    margin-bottom: var(--space-4);
+  }
+
+  .grade {
+    grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
+    grid-template-areas: none;
+    gap: var(--space-7);
+    align-items: start;
+  }
+
+  /* Foto e ingredientes à esquerda (fixos); preparo e vídeo à direita. */
+  .colunaA {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-6);
+    position: sticky;
+    top: var(--space-5);
+  }
+
+  .colunaB {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-7);
+  }
+
+  .hero {
+    height: auto;
+    min-height: 0;
+    max-height: none;
+    aspect-ratio: 1;
+    border-radius: var(--radius-card);
+  }
+
+  .titulo {
+    margin-top: 0;
+    padding: 0;
+    background: transparent;
+    border-radius: 0;
+  }
+
+  .ingredientes,
+  .preparo,
+  .video,
+  .sugestoes {
+    padding: 0;
+  }
+
+  .sugestoes {
+    margin-top: var(--space-8);
+  }
+
+  .ctaInterno {
+    justify-content: flex-end;
+    padding-inline: var(--gutter);
+  }
+
+  .ctaBotao {
+    flex: 0 0 auto;
+    min-width: 280px;
+  }
+
+  .ctaMeta {
+    max-width: none;
+  }
+}

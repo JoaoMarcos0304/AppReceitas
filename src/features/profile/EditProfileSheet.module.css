@@ -1,0 +1,38 @@
+.form {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-5);
+}
+
+.foto {
+  display: flex;
+  align-items: flex-start;
+  gap: var(--space-4);
+}
+
+.fotoCampos {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: var(--space-1);
+}
+
+.fotoCampos > :first-child {
+  align-self: stretch;
+}
+
+.remover {
+  margin-left: calc(-1 * var(--space-3));
+}
+
+@media (max-width: 420px) {
+  .foto {
+    flex-direction: column;
+  }
+
+  .fotoCampos {
+    align-self: stretch;
+  }
+}

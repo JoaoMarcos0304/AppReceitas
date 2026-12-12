@@ -1,0 +1,20 @@
+.logo {
+  font-family: var(--font-display);
+  font-weight: var(--weight-medium);
+  letter-spacing: var(--tracking-logo);
+  line-height: 1;
+}
+
+.header {
+  font-size: var(--text-logo);
+}
+
+.grande {
+  font-size: var(--text-logo-grande);
+  letter-spacing: -0.03em;
+}
+
+.ponto {
+  color: var(--accent);
+  transition: color var(--dur-ambient) var(--ease);
+}

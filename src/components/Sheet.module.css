@@ -1,0 +1,178 @@
+/* O <dialog> ocupa a tela toda e fica transparente; o .painel é o que se vê. */
+.dialog {
+  width: 100%;
+  max-width: none;
+  height: 100%;
+  max-height: none;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  color: var(--ink);
+  overflow: hidden;
+}
+
+.dialog[open] {
+  display: flex;
+  align-items: flex-end;
+}
+
+.dialog::backdrop {
+  background: var(--scrim);
+  animation: fadeEntrar var(--dur-base) var(--ease);
+}
+
+.dialog[data-saindo]::backdrop {
+  animation: fadeSair var(--dur-base) var(--ease) forwards;
+}
+
+.painel {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  width: 100%;
+  max-height: 90dvh;
+  background: var(--surface);
+  border-radius: var(--radius-sheet) var(--radius-sheet) 0 0;
+  box-shadow: var(--shadow-sheet);
+  padding-bottom: env(safe-area-inset-bottom);
+  animation: subir var(--dur-base) var(--ease);
+}
+
+.dialog[data-saindo] .painel {
+  animation: descer var(--dur-base) var(--ease) forwards;
+}
+
+.alca {
+  align-self: center;
+  width: 40px;
+  height: 4px;
+  margin-top: var(--space-2);
+  border-radius: var(--radius-pill);
+  background: var(--line);
+}
+
+.cabecalho {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-3);
+  padding: var(--space-3) var(--space-3) var(--space-2) var(--space-5);
+}
+
+.titulo {
+  min-width: 0;
+}
+
+.corpo {
+  flex: 1;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  padding: var(--space-2) var(--space-5) var(--space-5);
+}
+
+.rodape {
+  display: flex;
+  gap: var(--space-3);
+  padding: var(--space-4) var(--space-5);
+  border-top: 1px solid var(--line);
+}
+
+.rodape > * {
+  flex: 1;
+}
+
+@media (min-width: 768px) {
+  .alca {
+    display: none;
+  }
+
+  .cabecalho {
+    padding-top: var(--space-4);
+  }
+
+  /* Painel lateral à direita */
+  .dialog.varPainel[open] {
+    justify-content: flex-end;
+    align-items: stretch;
+  }
+
+  .dialog.varPainel .painel {
+    width: var(--sheet-width);
+    max-height: none;
+    height: 100%;
+    border-radius: var(--radius-sheet) 0 0 var(--radius-sheet);
+    animation-name: entrarLado;
+  }
+
+  .dialog.varPainel[data-saindo] .painel {
+    animation-name: sairLado;
+  }
+
+  /* Modal pequeno centralizado */
+  .dialog.varModal[open] {
+    justify-content: center;
+    align-items: center;
+  }
+
+  .dialog.varModal .painel {
+    width: min(var(--modal-width), calc(100% - 2 * var(--gutter)));
+    max-height: 80dvh;
+    border-radius: var(--radius-sheet);
+    animation-name: aparecer;
+  }
+
+  .dialog.varModal[data-saindo] .painel {
+    animation-name: sumir;
+  }
+}
+
+@keyframes fadeEntrar {
+  from {
+    opacity: 0;
+  }
+}
+
+@keyframes fadeSair {
+  to {
+    opacity: 0;
+  }
+}
+
+@keyframes subir {
+  from {
+    transform: translateY(100%);
+  }
+}
+
+@keyframes descer {
+  to {
+    transform: translateY(100%);
+  }
+}
+
+@keyframes entrarLado {
+  from {
+    transform: translateX(100%);
+  }
+}
+
+@keyframes sairLado {
+  to {
+    transform: translateX(100%);
+  }
+}
+
+@keyframes aparecer {
+  from {
+    opacity: 0;
+    transform: translateY(var(--rise));
+  }
+}
+
+@keyframes sumir {
+  to {
+    opacity: 0;
+    transform: translateY(var(--rise));
+  }
+}

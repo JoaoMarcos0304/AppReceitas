@@ -1,0 +1,43 @@
+.sobre {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-5);
+}
+
+.autor {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-3);
+}
+
+.feitoPor {
+  font-weight: var(--weight-medium);
+}
+
+.links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-2);
+}
+
+.creditos {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-1);
+  padding-top: var(--space-4);
+  border-top: 1px solid var(--line);
+  font-size: var(--text-ui);
+  color: var(--ink-soft);
+}
+
+.creditos a {
+  color: var(--ink);
+  text-underline-offset: 3px;
+}
+
+/* Alvo de toque confortável nos links de texto. */
+.creditos a {
+  display: inline-block;
+  padding-block: 10px;
+  margin-block: -10px;
+}

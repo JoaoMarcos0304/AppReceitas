@@ -1,0 +1,60 @@
+.botao {
+  display: inline-grid;
+  place-items: center;
+  flex-shrink: 0;
+  width: var(--touch-target);
+  height: var(--touch-target);
+  border-radius: var(--radius-pill);
+  color: var(--ink);
+  -webkit-tap-highlight-color: transparent;
+  transition:
+    background-color var(--dur-fast) var(--ease),
+    color var(--dur-fast) var(--ease),
+    transform var(--dur-fast) var(--ease);
+}
+
+.botao:active:not(:disabled) {
+  transform: scale(0.94);
+}
+
+.botao:disabled {
+  cursor: not-allowed;
+  opacity: 0.5;
+}
+
+.icone {
+  display: inline-flex;
+  font-size: var(--icon-md);
+}
+
+.simples:hover:not(:disabled) {
+  background: var(--surface-2);
+}
+
+.superficie {
+  background: var(--surface);
+  border: 1px solid var(--line);
+}
+
+.superficie:hover:not(:disabled) {
+  background: var(--surface-2);
+}
+
+/* Botão redondo flutuando sobre a foto (hero de Detalhes, coração do card). */
+.sobreFoto {
+  background: var(--surface);
+  color: var(--ink);
+}
+
+.sobreFoto:hover:not(:disabled) {
+  background: var(--bg);
+}
+
+.sobreFoto[aria-pressed='true'] {
+  color: var(--accent);
+}
+
+.simples[aria-pressed='true'],
+.superficie[aria-pressed='true'] {
+  color: var(--accent);
+}
